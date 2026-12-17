@@ -10,33 +10,213 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PanelRouteImport } from './routes/_panel'
+import { Route as PanelCalculatorRouteImport } from './routes/_panel/calculator'
+import { Route as PanelCuppingRouteImport } from './routes/_panel/cupping'
+import { Route as PanelDashboardRouteImport } from './routes/_panel/dashboard'
+import { Route as PanelFlavorWheelRouteImport } from './routes/_panel/flavor-wheel'
+import { Route as PanelRoastLevelRouteImport } from './routes/_panel/roast-level'
+import { Route as PanelTastingNotesRouteImport } from './routes/_panel/tasting-notes'
+import { Route as PanelAdminIndexRouteImport } from './routes/_panel/admin/index'
+import { Route as PanelAdminCuppingRouteImport } from './routes/_panel/admin/cupping'
+import { Route as PanelAdminFlavorsRouteImport } from './routes/_panel/admin/flavors'
+import { Route as PanelAdminMethodsRouteImport } from './routes/_panel/admin/methods'
+import { Route as PanelAdminNotesRouteImport } from './routes/_panel/admin/notes'
+import { Route as PanelAdminRecipesRouteImport } from './routes/_panel/admin/recipes'
+import { Route as PanelBrewingIndexRouteImport } from './routes/_panel/brewing/index'
+import { Route as PanelBrewingRecipeIdRouteImport } from './routes/_panel/brewing/$recipeId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PanelRoute = PanelRouteImport.update({
+  id: '/_panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelCalculatorRoute = PanelCalculatorRouteImport.update({
+  id: '/calculator',
+  path: '/calculator',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelCuppingRoute = PanelCuppingRouteImport.update({
+  id: '/cupping',
+  path: '/cupping',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelDashboardRoute = PanelDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelFlavorWheelRoute = PanelFlavorWheelRouteImport.update({
+  id: '/flavor-wheel',
+  path: '/flavor-wheel',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelRoastLevelRoute = PanelRoastLevelRouteImport.update({
+  id: '/roast-level',
+  path: '/roast-level',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTastingNotesRoute = PanelTastingNotesRouteImport.update({
+  id: '/tasting-notes',
+  path: '/tasting-notes',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAdminIndexRoute = PanelAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAdminCuppingRoute = PanelAdminCuppingRouteImport.update({
+  id: '/admin/cupping',
+  path: '/admin/cupping',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAdminFlavorsRoute = PanelAdminFlavorsRouteImport.update({
+  id: '/admin/flavors',
+  path: '/admin/flavors',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAdminMethodsRoute = PanelAdminMethodsRouteImport.update({
+  id: '/admin/methods',
+  path: '/admin/methods',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAdminNotesRoute = PanelAdminNotesRouteImport.update({
+  id: '/admin/notes',
+  path: '/admin/notes',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAdminRecipesRoute = PanelAdminRecipesRouteImport.update({
+  id: '/admin/recipes',
+  path: '/admin/recipes',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelBrewingIndexRoute = PanelBrewingIndexRouteImport.update({
+  id: '/brewing/',
+  path: '/brewing/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelBrewingRecipeIdRoute = PanelBrewingRecipeIdRouteImport.update({
+  id: '/brewing/$recipeId',
+  path: '/brewing/$recipeId',
+  getParentRoute: () => PanelRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calculator': typeof PanelCalculatorRoute
+  '/cupping': typeof PanelCuppingRoute
+  '/dashboard': typeof PanelDashboardRoute
+  '/flavor-wheel': typeof PanelFlavorWheelRoute
+  '/roast-level': typeof PanelRoastLevelRoute
+  '/tasting-notes': typeof PanelTastingNotesRoute
+  '/admin/cupping': typeof PanelAdminCuppingRoute
+  '/admin/flavors': typeof PanelAdminFlavorsRoute
+  '/admin/methods': typeof PanelAdminMethodsRoute
+  '/admin/notes': typeof PanelAdminNotesRoute
+  '/admin/recipes': typeof PanelAdminRecipesRoute
+  '/brewing/$recipeId': typeof PanelBrewingRecipeIdRoute
+  '/admin/': typeof PanelAdminIndexRoute
+  '/brewing/': typeof PanelBrewingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calculator': typeof PanelCalculatorRoute
+  '/cupping': typeof PanelCuppingRoute
+  '/dashboard': typeof PanelDashboardRoute
+  '/flavor-wheel': typeof PanelFlavorWheelRoute
+  '/roast-level': typeof PanelRoastLevelRoute
+  '/tasting-notes': typeof PanelTastingNotesRoute
+  '/admin/cupping': typeof PanelAdminCuppingRoute
+  '/admin/flavors': typeof PanelAdminFlavorsRoute
+  '/admin/methods': typeof PanelAdminMethodsRoute
+  '/admin/notes': typeof PanelAdminNotesRoute
+  '/admin/recipes': typeof PanelAdminRecipesRoute
+  '/brewing/$recipeId': typeof PanelBrewingRecipeIdRoute
+  '/admin': typeof PanelAdminIndexRoute
+  '/brewing': typeof PanelBrewingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_panel': typeof PanelRouteWithChildren
+  '/_panel/calculator': typeof PanelCalculatorRoute
+  '/_panel/cupping': typeof PanelCuppingRoute
+  '/_panel/dashboard': typeof PanelDashboardRoute
+  '/_panel/flavor-wheel': typeof PanelFlavorWheelRoute
+  '/_panel/roast-level': typeof PanelRoastLevelRoute
+  '/_panel/tasting-notes': typeof PanelTastingNotesRoute
+  '/_panel/admin/cupping': typeof PanelAdminCuppingRoute
+  '/_panel/admin/flavors': typeof PanelAdminFlavorsRoute
+  '/_panel/admin/methods': typeof PanelAdminMethodsRoute
+  '/_panel/admin/notes': typeof PanelAdminNotesRoute
+  '/_panel/admin/recipes': typeof PanelAdminRecipesRoute
+  '/_panel/brewing/$recipeId': typeof PanelBrewingRecipeIdRoute
+  '/_panel/admin/': typeof PanelAdminIndexRoute
+  '/_panel/brewing/': typeof PanelBrewingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/calculator'
+    | '/cupping'
+    | '/dashboard'
+    | '/flavor-wheel'
+    | '/roast-level'
+    | '/tasting-notes'
+    | '/admin/cupping'
+    | '/admin/flavors'
+    | '/admin/methods'
+    | '/admin/notes'
+    | '/admin/recipes'
+    | '/brewing/$recipeId'
+    | '/admin/'
+    | '/brewing/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/calculator'
+    | '/cupping'
+    | '/dashboard'
+    | '/flavor-wheel'
+    | '/roast-level'
+    | '/tasting-notes'
+    | '/admin/cupping'
+    | '/admin/flavors'
+    | '/admin/methods'
+    | '/admin/notes'
+    | '/admin/recipes'
+    | '/brewing/$recipeId'
+    | '/admin'
+    | '/brewing'
+  id:
+    | '__root__'
+    | '/'
+    | '/_panel'
+    | '/_panel/calculator'
+    | '/_panel/cupping'
+    | '/_panel/dashboard'
+    | '/_panel/flavor-wheel'
+    | '/_panel/roast-level'
+    | '/_panel/tasting-notes'
+    | '/_panel/admin/cupping'
+    | '/_panel/admin/flavors'
+    | '/_panel/admin/methods'
+    | '/_panel/admin/notes'
+    | '/_panel/admin/recipes'
+    | '/_panel/brewing/$recipeId'
+    | '/_panel/admin/'
+    | '/_panel/brewing/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PanelRoute: typeof PanelRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +228,153 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_panel': {
+      id: '/_panel'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_panel/calculator': {
+      id: '/_panel/calculator'
+      path: '/calculator'
+      fullPath: '/calculator'
+      preLoaderRoute: typeof PanelCalculatorRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/cupping': {
+      id: '/_panel/cupping'
+      path: '/cupping'
+      fullPath: '/cupping'
+      preLoaderRoute: typeof PanelCuppingRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/dashboard': {
+      id: '/_panel/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof PanelDashboardRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/flavor-wheel': {
+      id: '/_panel/flavor-wheel'
+      path: '/flavor-wheel'
+      fullPath: '/flavor-wheel'
+      preLoaderRoute: typeof PanelFlavorWheelRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/roast-level': {
+      id: '/_panel/roast-level'
+      path: '/roast-level'
+      fullPath: '/roast-level'
+      preLoaderRoute: typeof PanelRoastLevelRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/tasting-notes': {
+      id: '/_panel/tasting-notes'
+      path: '/tasting-notes'
+      fullPath: '/tasting-notes'
+      preLoaderRoute: typeof PanelTastingNotesRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/admin/': {
+      id: '/_panel/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof PanelAdminIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/admin/cupping': {
+      id: '/_panel/admin/cupping'
+      path: '/admin/cupping'
+      fullPath: '/admin/cupping'
+      preLoaderRoute: typeof PanelAdminCuppingRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/admin/flavors': {
+      id: '/_panel/admin/flavors'
+      path: '/admin/flavors'
+      fullPath: '/admin/flavors'
+      preLoaderRoute: typeof PanelAdminFlavorsRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/admin/methods': {
+      id: '/_panel/admin/methods'
+      path: '/admin/methods'
+      fullPath: '/admin/methods'
+      preLoaderRoute: typeof PanelAdminMethodsRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/admin/notes': {
+      id: '/_panel/admin/notes'
+      path: '/admin/notes'
+      fullPath: '/admin/notes'
+      preLoaderRoute: typeof PanelAdminNotesRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/admin/recipes': {
+      id: '/_panel/admin/recipes'
+      path: '/admin/recipes'
+      fullPath: '/admin/recipes'
+      preLoaderRoute: typeof PanelAdminRecipesRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/brewing/': {
+      id: '/_panel/brewing/'
+      path: '/brewing'
+      fullPath: '/brewing/'
+      preLoaderRoute: typeof PanelBrewingIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/brewing/$recipeId': {
+      id: '/_panel/brewing/$recipeId'
+      path: '/brewing/$recipeId'
+      fullPath: '/brewing/$recipeId'
+      preLoaderRoute: typeof PanelBrewingRecipeIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
   }
 }
 
+interface PanelRouteChildren {
+  PanelCalculatorRoute: typeof PanelCalculatorRoute
+  PanelCuppingRoute: typeof PanelCuppingRoute
+  PanelDashboardRoute: typeof PanelDashboardRoute
+  PanelFlavorWheelRoute: typeof PanelFlavorWheelRoute
+  PanelRoastLevelRoute: typeof PanelRoastLevelRoute
+  PanelTastingNotesRoute: typeof PanelTastingNotesRoute
+  PanelAdminCuppingRoute: typeof PanelAdminCuppingRoute
+  PanelAdminFlavorsRoute: typeof PanelAdminFlavorsRoute
+  PanelAdminMethodsRoute: typeof PanelAdminMethodsRoute
+  PanelAdminNotesRoute: typeof PanelAdminNotesRoute
+  PanelAdminRecipesRoute: typeof PanelAdminRecipesRoute
+  PanelBrewingRecipeIdRoute: typeof PanelBrewingRecipeIdRoute
+  PanelAdminIndexRoute: typeof PanelAdminIndexRoute
+  PanelBrewingIndexRoute: typeof PanelBrewingIndexRoute
+}
+
+const PanelRouteChildren: PanelRouteChildren = {
+  PanelCalculatorRoute: PanelCalculatorRoute,
+  PanelCuppingRoute: PanelCuppingRoute,
+  PanelDashboardRoute: PanelDashboardRoute,
+  PanelFlavorWheelRoute: PanelFlavorWheelRoute,
+  PanelRoastLevelRoute: PanelRoastLevelRoute,
+  PanelTastingNotesRoute: PanelTastingNotesRoute,
+  PanelAdminCuppingRoute: PanelAdminCuppingRoute,
+  PanelAdminFlavorsRoute: PanelAdminFlavorsRoute,
+  PanelAdminMethodsRoute: PanelAdminMethodsRoute,
+  PanelAdminNotesRoute: PanelAdminNotesRoute,
+  PanelAdminRecipesRoute: PanelAdminRecipesRoute,
+  PanelBrewingRecipeIdRoute: PanelBrewingRecipeIdRoute,
+  PanelAdminIndexRoute: PanelAdminIndexRoute,
+  PanelBrewingIndexRoute: PanelBrewingIndexRoute,
+}
+
+const PanelRouteWithChildren = PanelRoute._addFileChildren(PanelRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PanelRoute: PanelRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
